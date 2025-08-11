@@ -1,0 +1,82 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2639
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 HelveticaNeue;\f1\fnil\fcharset0 AppleColorEmoji;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab560
+\pard\pardeftab560\slleading20\partightenfactor0
+
+\f0\fs26 \cf0 import\'a0streamlit\'a0as\'a0st\
+\
+st.set_page_config(page_title="Recomendaciones\'a0de\'a0Vacunaci\'f3n\'a0y\'a0Quimioprofilaxis",\'a0layout="centered")\
+\
+st.title("
+\f1 \uc0\u55358 \u56819 
+\f0 \'a0Recomendaciones\'a0para\'a0Viajeros")\
+st.markdown("""\
+Aplicaci\'f3n\'a0cl\'ednica\'a0basada\'a0en\'a0fuentes\'a0oficiales:\
+-\'a0CDC\'a0Yellow\'a0Book\
+-\'a0WHO\'a0Travel\'a0Health\
+-\'a0IDSA\
+-\'a0SEIMC\
+-\'a0Ministerio\'a0de\'a0Sanidad\'a0de\'a0Espa\'f1a\
+""")\
+\
+#\'a0Entrada\'a0de\'a0datos\
+destino\'a0=\'a0st.selectbox("
+\f1 \uc0\u55356 \u57101 
+\f0 \'a0Destino\'a0del\'a0viaje",\'a0["Brasil",\'a0"India",\'a0"Nigeria",\'a0"Tailandia",\'a0"Per\'fa",\'a0"Otro"])\
+duracion\'a0=\'a0st.slider("
+\f1 \uc0\u55357 \u56517 
+\f0 \'a0Duraci\'f3n\'a0del\'a0viaje\'a0(d\'edas)",\'a01,\'a0180)\
+edad\'a0=\'a0st.number_input("
+\f1 \uc0\u55357 \u56420 
+\f0 \'a0Edad\'a0del\'a0viajero",\'a0min_value=0)\
+enfermedades\'a0=\'a0st.text_area("
+\f1 \uc0\u55358 \u56954 
+\f0 \'a0Enfermedades\'a0cr\'f3nicas\'a0o\'a0condiciones\'a0especiales")\
+vacunas_previas\'a0=\'a0st.multiselect("
+\f1 \uc0\u55357 \u56457 
+\f0 \'a0Vacunas\'a0previas",\'a0["Fiebre\'a0amarilla",\'a0"Hepatitis\'a0A",\'a0"Hepatitis\'a0B",\'a0"Tifoidea",\'a0"Rabia",\'a0"COVID-19"])\
+\
+#\'a0Motor\'a0de\'a0recomendaciones\
+def\'a0generar_recomendaciones(destino,\'a0edad,\'a0enfermedades,\'a0vacunas_previas):\
+\'a0\'a0\'a0\'a0recomendaciones\'a0=\'a0[]\
+\
+\'a0\'a0\'a0\'a0if\'a0destino\'a0in\'a0["Brasil",\'a0"Per\'fa"]\'a0and\'a0"Fiebre\'a0amarilla"\'a0not\'a0in\'a0vacunas_previas:\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0recomendaciones.append("
+\f1 \uc0\u9989 
+\f0 \'a0Vacuna\'a0contra\'a0la\'a0fiebre\'a0amarilla\'a0recomendada.")\
+\
+\'a0\'a0\'a0\'a0if\'a0destino\'a0in\'a0["India",\'a0"Nigeria",\'a0"Tailandia"]:\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0recomendaciones.append("
+\f1 \uc0\u9989 
+\f0 \'a0Quimioprofilaxis\'a0antipal\'fadica\'a0recomendada\'a0(atovacuona-proguanil,\'a0doxiciclina\'a0o\'a0mefloquina\'a0seg\'fan\'a0perfil\'a0cl\'ednico).")\
+\
+\'a0\'a0\'a0\'a0if\'a0destino\'a0in\'a0["India",\'a0"Per\'fa"]\'a0and\'a0"Hepatitis\'a0A"\'a0not\'a0in\'a0vacunas_previas:\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0recomendaciones.append("
+\f1 \uc0\u9989 
+\f0 \'a0Vacuna\'a0contra\'a0hepatitis\'a0A\'a0recomendada.")\
+\
+\'a0\'a0\'a0\'a0if\'a0edad\'a0<\'a012\'a0and\'a0destino\'a0in\'a0["Nigeria",\'a0"India"]:\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0recomendaciones.append("
+\f1 \uc0\u9888 \u65039 
+\f0 \'a0Considerar\'a0vacuna\'a0RTS,S\'a0o\'a0R21\'a0si\'a0disponible.")\
+\
+\'a0\'a0\'a0\'a0if\'a0"inmunosupresi\'f3n"\'a0in\'a0enfermedades.lower():\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0recomendaciones.append("
+\f1 \uc0\u9888 \u65039 
+\f0 \'a0Evaluar\'a0contraindicaci\'f3n\'a0de\'a0vacunas\'a0vivas\'a0y\'a0ajustar\'a0quimioprofilaxis.")\
+\
+\'a0\'a0\'a0\'a0return\'a0recomendaciones\
+\
+#\'a0Mostrar\'a0resultados\
+if\'a0st.button("
+\f1 \uc0\u55357 \u56589 
+\f0 \'a0Generar\'a0recomendaciones"):\
+\'a0\'a0\'a0\'a0resultado\'a0=\'a0generar_recomendaciones(destino,\'a0edad,\'a0enfermedades,\'a0vacunas_previas)\
+\'a0\'a0\'a0\'a0if\'a0resultado:\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0for\'a0r\'a0in\'a0resultado:\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0st.success(r)\
+\'a0\'a0\'a0\'a0else:\
+\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0st.info("No\'a0se\'a0han\'a0identificado\'a0recomendaciones\'a0espec\'edficas.\'a0Verifica\'a0los\'a0datos\'a0o\'a0consulta\'a0fuentes\'a0oficiales.")}
